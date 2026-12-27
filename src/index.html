@@ -55,7 +55,7 @@ dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #feed{position:fixed;right:14px;top:14px;color:#fff;font-size:14px;text-align:right;pointer-events:none}#feed p{margin:0 0 4px;background:#131e27cc;padding:5px 12px;border-right:4px solid #5fd0b0}#feed p.bad{border-color:var(--hot)}
 #streak{position:fixed;left:50%;bottom:13%;width:150px;margin-left:-75px;pointer-events:none;color:#fff;text-align:center;opacity:0}#streak svg{display:block;width:120px;height:120px;margin:auto;overflow:visible}#streak path,#streak circle{fill:#131e27e0;stroke:#eef1ec;stroke-width:4}#streak.hs path,#streak.hs circle{stroke:#ffd25e}#streak #pips path{fill:#d8323f;stroke:none}#streak span{font:400 19px/1 "Black Han Sans",sans-serif;text-shadow:0 1px 4px #000}
 #streak.go2{animation:pop 1.5s cubic-bezier(.2,.9,.3,1)}@keyframes pop{0%{opacity:0;transform:scale(1.9)}9%{opacity:1;transform:scale(.92)}15%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(8px)}}
-#xh{position:fixed;left:0;top:0;width:200px;height:200px;pointer-events:none;will-change:transform}
+#xh{position:fixed;left:0;top:0;width:300px;height:300px;pointer-events:none;will-change:transform}
 #spd{position:fixed;left:50%;top:calc(50% + 34px);width:44px;height:4px;margin-left:-22px;background:#0b131a99;pointer-events:none;display:none}#spd i{display:block;height:100%;background:#ff5a4d;transform-origin:left}#spd.ok{background:#4be08a}#spd.ok i{background:#4be08a}
 #brk{position:fixed;left:0;right:0;top:calc(50% + 46px);text-align:center;font-weight:700;font-size:15px;color:#6ff0a4;text-shadow:0 1px 3px #000;pointer-events:none}#brk.bad{color:#ff9a8c}
 #setd{z-index:20}#setc{width:min(680px,100%);max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin;scrollbar-color:#3a4d5b #131e27}#setc .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}#setc section .row{margin-bottom:12px}#setc section label.f{margin-bottom:4px}
@@ -63,6 +63,12 @@ dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #binds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin-bottom:14px}#binds div{display:flex;justify-content:space-between;align-items:center;gap:8px}#binds button{min-width:128px}#binds button.wait{background:var(--hot);border-color:var(--hot)}
 input[type=range]{padding:0;accent-color:var(--hot)}input[type=color]{padding:3px!important}#skc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 @media(max-width:560px){#tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#binds{grid-template-columns:minmax(0,1fr)}}
+#xpv{position:sticky;top:-24px;z-index:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px;background:var(--paper);padding-bottom:4px}#xcv{grid-column:1/3;width:100%;height:170px;display:block}#xpv span{font-size:13px;color:var(--mute);text-align:center}
+.row.xp{grid-template-columns:2fr 2fr 1fr 1fr}#xpre{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}#xpre button{padding:4px;width:58px;height:58px;background:#4d626b}#xpre canvas{width:48px;height:48px;display:block}
+#xform fieldset{border-top:1px solid var(--line);padding:12px 0 4px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}#xform legend{float:left;grid-column:1/3;width:100%;font-size:16px;font-weight:700;margin:0}
+#xform label{display:grid;grid-template-columns:104px minmax(0,1fr) 40px;align-items:center;gap:8px;font-size:14px;min-height:44px}#xform label.ck{grid-template-columns:minmax(0,1fr) 48px}#xform input[type=checkbox]{width:24px;height:24px;accent-color:var(--hot);justify-self:end}#xform output{text-align:right;font-variant-numeric:tabular-nums}#xform input[type=range]{width:100%}
+#sw{grid-column:1/3;display:flex;flex-wrap:wrap;gap:6px}#sw button{width:44px;padding:0;border:2px solid var(--line)}#sw button.on{outline:3px solid #fff;outline-offset:-1px}#sw input{width:92px;height:44px;border:2px solid var(--line);background:var(--card)}
+@media(max-width:560px){#xform fieldset{grid-template-columns:minmax(0,1fr)}#xform legend,#sw{grid-column:auto}.row.xp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #fps{position:fixed;right:12px;bottom:10px;color:#fff;font-size:13px;text-shadow:0 1px 3px #000;pointer-events:none;font-variant-numeric:tabular-nums}
 #dmg b{position:fixed;font:400 22px/1 "Black Han Sans",sans-serif;opacity:0;pointer-events:none;text-shadow:0 2px 0 #0009}#dmg .b,#dmg .h{animation:dm .7s ease-out}#dmg .b{color:#fff}#dmg .h{color:#ffd25e;font-size:32px}@keyframes dm{0%{opacity:1;transform:scale(1.5)}15%{transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
 #hurt{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 120px 30px #c21f2c;transition:opacity .35s}
@@ -77,7 +83,7 @@ input[type=range]{padding:0;accent-color:var(--hot)}input[type=color]{padding:3p
 <main class="panel" id="menu">
 <h1>발로 에임 연습장</h1>
 <p>멈추고, 머리 높이에 두고, 한 발씩. 발로란트 감도와 시야각 그대로 교전을 연습합니다.</p>
-<div class="row two" style="margin-bottom:16px"><button id="openset">설정</button><button id="fsb">전체화면</button></div>
+<div class="row" style="margin-bottom:16px"><button id="openset">설정</button><button id="openx">조준선</button><button id="fsb">전체화면</button></div>
 <fieldset><legend>훈련</legend><div id="modes"></div></fieldset>
 <fieldset id="gunf"><legend>총기</legend><div class="row" id="guns"></div><div class="row two" style="margin-top:6px"><label class="f">스킨<select id="skin"></select></label><div id="skc"><label class="f">바탕<input type="color" id="c1"></label><label class="f">금속<input type="color" id="c2"></label><label class="f">포인트<input type="color" id="c3"></label></div></div></fieldset>
 <fieldset><legend>난이도</legend><div class="row" id="diffs"></div></fieldset>
@@ -86,11 +92,11 @@ input[type=range]{padding:0;accent-color:var(--hot)}input[type=color]{padding:3p
 <small id="edpi" style="margin:8px 0 14px"></small>
 <button class="go" id="start">시작</button>
 <small id="best" style="margin:10px 0 14px"></small>
-<small>기본 조작: WASD 이동, 스페이스바 점프, Shift 걷기, R 재장전, Esc 일시정지. 바꾸려면 설정을 여세요. 휴대폰에서는 표적을 직접 터치합니다. 라이엇 게임즈와 관계없는 비공식 연습 도구입니다. 버전 1.3.1</small>
+<small>기본 조작: WASD 이동, 스페이스바 점프, Shift 걷기, R 재장전, Esc 일시정지. 바꾸려면 설정을 여세요. 휴대폰에서는 표적을 직접 터치합니다. 라이엇 게임즈와 관계없는 비공식 연습 도구입니다. 버전 1.4.0</small>
 </main>
 
 <div class="dlg" id="setd" hidden><div class="card" id="setc"><div class="hd"><h2>설정</h2><button id="setx">닫기</button></div>
-<div id="tabs" role="tablist"><button data-t="keys">조작키</button><button data-t="gfx">그래픽</button><button data-t="xh2">조준점</button><button data-t="mouse">마우스와 소리</button></div>
+<div id="tabs" role="tablist"><button data-t="keys">조작키</button><button data-t="gfx">그래픽</button><button data-t="xh2">조준선</button><button data-t="mouse">마우스와 소리</button></div>
 <section id="t-keys"><div id="binds"></div><div class="row two"><label class="f">정조준 방식<select id="adst"><option value="0">누르는 동안</option><option value="1">한 번 눌러 전환</option></select></label><button id="keyreset" style="align-self:end">기본값으로</button></div><small id="keymsg">바꿀 칸을 누른 다음 새 키나 마우스 버튼을 누르세요. 휠도 됩니다. Esc는 일시정지로 고정입니다.</small></section>
 <section id="t-gfx"><div class="row two"><label class="f">그래픽 품질<select id="q"><option value="auto">자동 조절</option><option value="low">성능 우선</option><option value="high">화질 우선</option></select></label><label class="f">프레임 제한<select id="cap"><option value="144">144</option><option value="240">240</option><option value="360">360</option><option value="0">제한 없음</option></select></label>
 <label class="f">해상도 배율 (%)<input id="res" type="number" min="40" max="200" step="10"></label><label class="f">그림자<select id="shd"><option value="0">끄기</option><option value="1">보통</option><option value="2">높음</option></select></label>
@@ -99,10 +105,11 @@ input[type=range]{padding:0;accent-color:var(--hot)}input[type=color]{padding:3p
 <label class="f">적 외곽선과 표적 색<select id="tcol"><option value="#ff5b45">빨강</option><option value="#f7e13b">노랑</option><option value="#c66bff">보라</option></select></label><label class="f">공 표적 크기 (%)<input id="size" type="number" min="40" max="200" step="5"></label>
 <label class="f">내 총 보이기<select id="gunv"><option value="1">켜기</option><option value="0">끄기</option></select></label><label class="f">FPS 표시<select id="fpsv"><option value="1">켜기</option><option value="0">끄기</option></select></label>
 <label class="f">시작할 때 전체화면<select id="fs"><option value="1">켜기</option><option value="0">끄기</option></select></label></div>
-<small>프레임이 낮으면 성능 우선을 고르거나 해상도 배율을 70까지 내려 보세요. 모니터 주사율보다 높은 프레임은 1.1 이상 설치판에서 나옵니다.</small></section><section id="t-xh2"><label class="f">발로란트 조준점 코드 붙여넣기<input id="code" placeholder="0;P;c;5;h;0;0l;4;0o;2;1b;0" autocomplete="off" spellcheck="false"></label><small id="codemsg">인게임 설정의 조준점 프로필에서 복사한 코드입니다.</small>
-<div class="row"><label class="f">색<select id="ccol"></select></label><label class="f">길이<input id="clen" type="number" min="0" max="20"></label><label class="f">간격<input id="cgap" type="number" min="0" max="20"></label></div>
-<div class="row"><label class="f">두께<input id="cth" type="number" min="1" max="10"></label><label class="f">가운데 점<select id="cdot"><option value="0">끄기</option><option value="1">켜기</option></select></label><label class="f">외곽선<select id="cout"><option value="0">끄기</option><option value="1">켜기</option></select></label></div>
-</section><section id="t-mouse"><div class="row two"><label class="f">전체 음량 (%)<input id="vol" type="range" min="0" max="100" step="5"></label><label class="f">소리<select id="snd"><option value="1">켜기</option><option value="0">끄기</option></select></label></div>
+<small>프레임이 낮으면 성능 우선을 고르거나 해상도 배율을 70까지 내려 보세요. 모니터 주사율보다 높은 프레임은 1.1 이상 설치판에서 나옵니다.</small></section><section id="t-xh2"><div id="xpv"><canvas id="xcv" aria-label="조준선 미리보기"></canvas><span>실제 크기</span><span>4배 확대</span></div>
+<div class="row"><label class="f">배경<select id="xbg"><option value="0">맵 벽</option><option value="1">밝은 하늘</option><option value="2">어두운 곳</option></select></label><button id="xtest" style="align-self:end">누르면 오차 보기</button><button id="xzero" style="align-self:end">기본값으로</button></div>
+<div class="row xp"><label class="f">프로필<select id="xsel"></select></label><label class="f">이름<input id="xname" maxlength="20" autocomplete="off"></label><button id="xadd" style="align-self:end">새로 복제</button><button id="xdel" style="align-self:end">삭제</button></div>
+<div id="xpre"></div><div id="xform"></div>
+<label class="f">조준선 코드<input id="code" autocomplete="off" spellcheck="false"></label><div class="row two" style="margin-top:6px"><button id="xin">이 코드 적용</button><button id="xout">코드 복사</button></div><small id="codemsg">발로란트에서 복사한 코드를 붙여넣고 적용을 누르세요. 여기서 만든 코드도 발로란트에 넣을 수 있습니다.</small></section><section id="t-mouse"><div class="row two"><label class="f">전체 음량 (%)<input id="vol" type="range" min="0" max="100" step="5"></label><label class="f">소리<select id="snd"><option value="1">켜기</option><option value="0">끄기</option></select></label></div>
 <small>브라우저나 화면 배율에 따라 마우스 값이 달라질 수 있습니다. 아래 버튼을 누르고 위에 적힌 "360도 회전 거리"만큼 마우스를 밀어 보세요. 360도보다 덜 돌면 보정값을 올리고, 더 돌면 내리세요.</small>
 <div class="row two"><button id="cal" type="button">회전 각도 확인</button><label class="f" style="margin-top:-25px">보정값 (%)<input id="corr" type="number" min="20" max="500" step="1"></label></div>
 </section></div></div>
@@ -4355,9 +4362,10 @@ const LV=()=>['easy','normal','hard','expert','max','hell'].indexOf(S.diff);
 const wp=m=>m=='duel'||m=='spray'||m=='brake';
 const COL=['#ffffff','#00ff00','#7fff00','#dfff00','#ffff00','#00ffff','#ff00ff','#ff0000'],CN=['흰색','초록','연두','라임','노랑','하늘','분홍','빨강'];
 const tk=m=>m=='track'||m=='smooth';
+const XL=(b,t,l,o,a,m=0,f=0)=>({b,t,l,v:l,g:0,o,a,m,s:1,f,e:1}),XDEF=()=>({c:'#00ff00',h:1,ht:1,ho:.5,d:0,dz:2,da:1,fd:1,i:XL(1,2,4,2,1),o:XL(0,2,2,10,.35,1,1)});
 const SHELL=location.protocol=='aim:',KDEF={fwd:'KeyW',left:'KeyA',back:'KeyS',right:'KeyD',jump:'Space',crouch:SHELL?'ControlLeft':'KeyC',walk:'ShiftLeft',reload:'KeyR',fire:'Mouse0',ads:'Mouse2'};
-let S={v:6,res:100,shd:1,aa:1,fxq:2,bri:100,lw:1,gunv:1,fpsv:1,fs:1,vol:80,adst:0,skin:'royal',c1:'#20262e',c2:'#b9a06a',c3:'#3fb6c9',keys:KDEF,q:'auto',cap:240,gun:'rifle',mode:'duel',diff:'expert',size:100,time:60,sens:.4,dpi:800,corr:100,tcol:'#ff5b45',snd:1,ccol:'#00ff00',clen:3,cgap:2,cth:2,cdot:0,cout:0,outer:null},H={};
-try{const o=JSON.parse(localStorage.aimS||'{}');if(o.sens&&!(o.v>=3)){o.mode='duel';if(o.ccol=='#00ffff'&&!o.outer)o.ccol='#00ff00'}if(o.sens&&!o.v){o.diff='expert';if(o.clen==4&&o.cgap==2&&o.cth==2&&!o.outer){o.clen=3;o.cgap=1;o.cth=1;o.cout=0}}if(o.v&&o.clen==2&&o.cgap==1&&o.cth==1&&o.cout==1){o.clen=3;o.cout=0}if(o.sens&&!(o.v>=3)&&o.clen==3&&o.cgap==1&&o.cth==1){o.cgap=2;o.cth=2}S={...S,...o,v:6};S.keys={...KDEF,...S.keys};H=JSON.parse(localStorage.aimH||'{}')}catch{}
+let S={v:7,xp:[{n:'내 조준선',x:XDEF()}],xi:0,xbg:0,res:100,shd:1,aa:1,fxq:2,bri:100,lw:1,gunv:1,fpsv:1,fs:1,vol:80,adst:0,skin:'royal',c1:'#20262e',c2:'#b9a06a',c3:'#3fb6c9',keys:KDEF,q:'auto',cap:240,gun:'rifle',mode:'duel',diff:'expert',size:100,time:60,sens:.4,dpi:800,corr:100,tcol:'#ff5b45',snd:1},H={};
+try{const o=JSON.parse(localStorage.aimS||'{}');if(o.sens&&!(o.v>=3)){o.mode='duel';if(o.ccol=='#00ffff'&&!o.outer)o.ccol='#00ff00'}if(o.sens&&!o.v){o.diff='expert';if(o.clen==4&&o.cgap==2&&o.cth==2&&!o.outer){o.clen=3;o.cgap=1;o.cth=1;o.cout=0}}if(o.v&&o.clen==2&&o.cgap==1&&o.cth==1&&o.cout==1){o.clen=3;o.cout=0}if(o.sens&&!(o.v>=3)&&o.clen==3&&o.cgap==1&&o.cth==1){o.cgap=2;o.cth=2}if(o.sens&&!o.xp){const x=XDEF();x.c=o.ccol||x.c;x.h=+o.cout?1:0;x.ho=1;x.d=+o.cdot?1:0;x.dz=o.cth||2;x.i=XL(o.clen>0?1:0,o.cth||2,o.clen??3,o.cgap??2,1);if(o.outer)x.o=XL(1,o.outer.t,o.outer.l,o.outer.o,o.outer.a);o.xp=[{n:'내 조준선',x}];o.xi=0}S={...S,...o,v:7};S.keys={...KDEF,...S.keys};H=JSON.parse(localStorage.aimH||'{}')}catch{}
 const save=()=>{try{localStorage.aimS=JSON.stringify(S);localStorage.aimH=JSON.stringify(H)}catch{}};
 const key=()=>'v3-'+[S.mode,S.diff,S.mode=='react'?0:S.time].join('-')+(wp(S.mode)?'-'+S.gun:'')+(S.size==100?'':'-s'+S.size);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -4368,9 +4376,9 @@ let W=1,HT=1,dpr=1,f=1,cx=0,cy=0,yaw=0,pit=0,state='menu',locked=false,everLocke
 const cam=(x,y,z)=>{x-=pX;y-=pY;z-=pZ;const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pit),d=Math.sin(pit),z1=x*b+z*a;return[x*a-z*b,y*c-z1*d,y*d+z1*c]};
 const scr=c=>[cx+f*c[0]/c[2],cy-f*c[1]/c[2]];
 /* ---------- 3D world (three.js). Game z runs forward, three's runs back, so z is negated here only ---------- */
-const Y0=-1.6,Y1=5.4,X=16,Z=34,ZB=-12,RANGE={x:X,z0:ZB,z1:Z,y:Y1},ARENA={x:23,z0:-14,z1:46,y:6.4};
+const Y0=-1.6,Y1=5.4,XW=16,Z=34,ZB=-12,RANGE={x:XW,z0:ZB,z1:Z,y:Y1},ARENA={x:23,z0:-14,z1:46,y:6.4};
 let BN=ARENA,ARS=[],PERCH=[],arenaG,rangeG;
-let gl,scene,gun3,camera,gcam,sun,coverG,pole,ratio=1,fpsN=0,fpsT=0,fps=0,dts=[],pend=0;
+let xv=0,gl,scene,gun3,camera,gcam,sun,coverG,pole,ratio=1,fpsN=0,fpsT=0,fps=0,dts=[],pend=0;
 const C3=c=>new THREE.Color(c);
 const tint=(g,c)=>{g=g.index?g.toNonIndexed():g;for(const k of Object.keys(g.attributes))if(k!='position'&&k!='normal')g.deleteAttribute(k);const n=g.attributes.position.count,a=new Float32Array(n*3),q=C3(c);for(let i=0;i<n;i++)a.set([q.r,q.g,q.b],i*3);g.setAttribute('color',new THREE.BufferAttribute(a,3));return g};
 const rb=(w,h,d,c,x=0,y=0,z=0,rx=0,ry=0,rz=0,r=.02)=>{const g=new THREE.RoundedBoxGeometry(w,h,d,2,Math.min(r,w/2.1,h/2.1,d/2.1));g.rotateX(rx);g.rotateY(ry);g.rotateZ(rz);g.translate(x,y,z);return tint(g,c)};
@@ -4438,19 +4446,19 @@ function buildArena(){
 function buildWorld(){
   const w=rangeG=new THREE.Group();scene.add(w);
   const B=(m,...a)=>bx('w',m,...a);
-  B('floor',-X,X,Y0-.3,Y0,ZB,Z,4);
+  B('floor',-XW,XW,Y0-.3,Y0,ZB,Z,4);
   // walls: stone base, plaster above, cream cornice, back wall with three openings
   const wall=(x0,x1,z0,z1)=>{B('block',x0,x1,Y0,.3,z0,z1);B('plaster',x0,x1,.3,Y1,z0,z1,5)};
-  wall(-X-1,-X,ZB,Z);wall(X,X+1,ZB,Z);wall(-X,X,ZB-1,ZB);
-  let p=-X;for(const c of[-8.4,0,8.4]){wall(p,c-1.3,Z,Z+1);B('plaster',c-1.3,c+1.3,1.5,Y1,Z,Z+1,5);B('dark',c-1.3,c+1.3,Y0,1.5,Z+.8,Z+1);B('trim',c-1.55,c-1.3,Y0,1.75,Z-.12,Z+.3);B('trim',c+1.3,c+1.55,Y0,1.75,Z-.12,Z+.3);B('trim',c-1.55,c+1.55,1.5,1.75,Z-.12,Z+.3);p=c+1.3}wall(p,X,Z,Z+1);
-  B('trim',-X,X,Y1-.35,Y1,Z-.2,Z);B('trim',-X,-X+.2,Y1-.35,Y1,ZB,Z);B('trim',X-.2,X,Y1-.35,Y1,ZB,Z);B('trim',-X,X,.24,.36,Z-.06,Z);B('trim',-X,-X+.06,.24,.36,ZB,Z);B('trim',X-.06,X,.24,.36,ZB,Z);
-  for(const z of[3,10,17,24,31]){for(const s of[-1,1]){const a=s*X,b=s*(X-.45);B('plaster',Math.min(a,b),Math.max(a,b),Y0,Y1-.35,z-.35,z+.35,5);const c=s*(X-.6);B('trim',Math.min(a,c),Math.max(a,c),Y1-.75,Y1-.35,z-.5,z+.5);B('trim',Math.min(a,c),Math.max(a,c),Y0,Y0+.25,z-.5,z+.5)}}
-  for(const[x,z]of[[-X+.05,6.5],[-X+.05,20.5],[X-.13,6.5],[X-.13,13.5]])B('red',x,x+.08,.6,3.2,z-.6,z+.6);
+  wall(-XW-1,-XW,ZB,Z);wall(XW,XW+1,ZB,Z);wall(-XW,XW,ZB-1,ZB);
+  let p=-XW;for(const c of[-8.4,0,8.4]){wall(p,c-1.3,Z,Z+1);B('plaster',c-1.3,c+1.3,1.5,Y1,Z,Z+1,5);B('dark',c-1.3,c+1.3,Y0,1.5,Z+.8,Z+1);B('trim',c-1.55,c-1.3,Y0,1.75,Z-.12,Z+.3);B('trim',c+1.3,c+1.55,Y0,1.75,Z-.12,Z+.3);B('trim',c-1.55,c+1.55,1.5,1.75,Z-.12,Z+.3);p=c+1.3}wall(p,XW,Z,Z+1);
+  B('trim',-XW,XW,Y1-.35,Y1,Z-.2,Z);B('trim',-XW,-XW+.2,Y1-.35,Y1,ZB,Z);B('trim',XW-.2,XW,Y1-.35,Y1,ZB,Z);B('trim',-XW,XW,.24,.36,Z-.06,Z);B('trim',-XW,-XW+.06,.24,.36,ZB,Z);B('trim',XW-.06,XW,.24,.36,ZB,Z);
+  for(const z of[3,10,17,24,31]){for(const s of[-1,1]){const a=s*XW,b=s*(XW-.45);B('plaster',Math.min(a,b),Math.max(a,b),Y0,Y1-.35,z-.35,z+.35,5);const c=s*(XW-.6);B('trim',Math.min(a,c),Math.max(a,c),Y1-.75,Y1-.35,z-.5,z+.5);B('trim',Math.min(a,c),Math.max(a,c),Y0,Y0+.25,z-.5,z+.5)}}
+  for(const[x,z]of[[-XW+.05,6.5],[-XW+.05,20.5],[XW-.13,6.5],[XW-.13,13.5]])B('red',x,x+.08,.6,3.2,z-.6,z+.6);
   B('metal',-4.6,-3.2,1.9,3.1,Z-.1,Z);B('metal',3.2,4.6,1.9,3.1,Z-.1,Z);
   for(let x=-10;x<=10;x+=4)B('trim',x-.6,x+.6,Y0-.29,Y0+.004,Z-1.6,Z-1.4);
   flush('w',w);
   // planters
-  const L=[],P0=[];for(const[x,z]of[[-X+1,8.5],[X-1,9],[-X+1,Z-1.4],[X-1,Z-1.4]]){const g=new THREE.CylinderGeometry(.42,.32,.6,14);g.translate(x,Y0+.3,-z);P0.push(g);for(let i=0;i<11;i++){const q=new THREE.PlaneGeometry(.16,1.15,1,4),a=q.attributes.position;for(let j=0;j<a.count;j++){const h=(a.getY(j)+.575)/1.15;a.setY(j,h*1.15-h*h*.45);a.setZ(j,h*h*.6);a.setX(j,a.getX(j)*(1-h*.8))}q.rotateY(i/11*6.28+x);q.translate(x,Y0+.6,-z);L.push(q)}}
+  const L=[],P0=[];for(const[x,z]of[[-XW+1,8.5],[XW-1,9],[-XW+1,Z-1.4],[XW-1,Z-1.4]]){const g=new THREE.CylinderGeometry(.42,.32,.6,14);g.translate(x,Y0+.3,-z);P0.push(g);for(let i=0;i<11;i++){const q=new THREE.PlaneGeometry(.16,1.15,1,4),a=q.attributes.position;for(let j=0;j<a.count;j++){const h=(a.getY(j)+.575)/1.15;a.setY(j,h*1.15-h*h*.45);a.setZ(j,h*h*.6);a.setX(j,a.getX(j)*(1-h*.8))}q.rotateY(i/11*6.28+x);q.translate(x,Y0+.6,-z);L.push(q)}}
   for(const[a,m]of[[P0,MAT.red],[L,MAT.leaf]]){const g=merge(a);g.computeVertexNormals();const e=new THREE.Mesh(g,m);e.castShadow=true;w.add(e)}
   buildArena();
   // sky and skyline
@@ -4619,14 +4627,22 @@ const block=(o,d)=>{let k=1e9;for(const c of SOL){const s=slab(o,d,c);if(s&&s[0]
 function trace(o,d){let k=1e9,ax=0;for(const c of SOL){const s=slab(o,d,c);if(s&&s[0]<k)[k,ax]=s}for(const[i,lo,hi]of[[0,-BN.x,BN.x],[1,Y0,1e9],[2,BN.z0,BN.z1]]){if(Math.abs(d[i])<1e-9)continue;const t=((d[i]>0?hi:lo)-o[i])/d[i];if(t>0&&t<k){k=t;ax=i}}const n=[0,0,0];n[ax]=-Math.sign(d[ax]);const p=o.map((v,i)=>v+d[i]*k);return{k,n,p,sky:p[1]>BN.y}}
 const geo=t=>{const c=cam(t.x,t.y,t.z);if(c[2]<.1)return null;const[s,u]=scr(c);return{s,u,r:t.r*f/c[2],k:f/c[2]}};
 const bodyBox=q=>({l:q.s-.25*q.k,t:q.u+.13*q.k,w:.5*q.k,h:1.45*q.k});
-/* crosshair lives on its own small canvas, redrawn only when it changes */
-let xk='';
+/* crosshair: one drawing routine for the game, the preview and the presets. er = {m: movement 0..1, f: firing 0..1} */
+const X=()=>S.xp[S.xi].x;
+function drawX(k,c,cy2,u,x,er={m:0,f:0}){
+  const px1=(v,m=0)=>Math.max(m,Math.round(v*u)),o=x.h?px1(x.ht,1):0;
+  const rects=[];for(const[L,mk]of[[x.i,6],[x.o,8]]){if(!L.b)continue;const t=px1(L.t,L.t?1:0),h=Math.floor(t/2),g=px1(L.o+(L.m?er.m*mk*L.s:0)+(L.f?er.f*mk*L.e:0)),w=px1(L.l),v=px1(L.g?L.v:L.l);if(!t)continue;
+    const al=L.a*(x.fd&&L.f&&er.f>.6?1-(er.f-.6)*1.2:1);if(w)rects.push([-h-g-w,-h,w,t,al],[t-h+g,-h,w,t,al]);if(v){rects.push([-h,t-h+g,t,v,al]);rects.push([-h,-h-g-v,t,v,al*(x.fd&&L.f&&er.f>.6?.4:1)])}}
+  if(x.d){const t=px1(x.dz,1),h=Math.floor(t/2);rects.push([-h,-h,t,t,x.da])}
+  if(o){k.fillStyle='#000';for(const q of rects){k.globalAlpha=x.ho*Math.min(1,q[4]*1.2);k.beginPath();k.rect(c+q[0]-o,cy2+q[1]-o,q[2]+2*o,q[3]+2*o);k.rect(c+q[0],cy2+q[1],q[2],q[3]);k.fill('evenodd')}}
+  k.fillStyle=x.c;for(const q of rects){k.globalAlpha=q[4];k.fillRect(c+q[0],cy2+q[1],q[2],q[3])}k.globalAlpha=1;
+}
+const xu=()=>touch?dpr:Math.max(1,HT*dpr/1080);
+let xk='',xf=0;
 function cross(x,y,show){
-  const e=$('xh');e.style.display=show?'':'none';if(!show)return;e.style.transform=`translate(${Math.round(x*dpr)/dpr-100}px,${Math.round(y*dpr)/dpr-100}px)`;
-  const key=[S.clen,S.cgap,S.cth,S.ccol,S.cdot,S.cout,JSON.stringify(S.outer),touch,dpr,HT].join();if(key==xk)return;xk=key;e.width=e.height=Math.round(200*dpr);const k=e.getContext('2d'),u=touch?dpr:Math.max(1,Math.round(HT*dpr/1080)),c=Math.round(100*dpr),th=S.cth*u,o=S.cout?u:0,h=Math.floor(th/2);
-  const set=(len,gap,t,al)=>{if(!len||!t)return;k.globalAlpha=al;const q=Math.floor(t/2);for(const pass of o?[1,0]:[0]){k.fillStyle=pass?'#000':S.ccol;const e2=pass?o:0;for(const[rx,ry,rw,rh]of[[-q-gap-len,-q,len,t],[t-q+gap,-q,len,t],[-q,-q-gap-len,t,len],[-q,t-q+gap,t,len]])k.fillRect(c+rx-e2,c+ry-e2,rw+2*e2,rh+2*e2)}k.globalAlpha=1};
-  if(S.outer)set(Math.round(S.outer.l*u),Math.round(S.outer.o*u),Math.round(S.outer.t*u),S.outer.a);set(Math.round(S.clen*u),Math.round(S.cgap*u),Math.round(th),1);
-  if(+S.cdot){if(o){k.fillStyle='#000';k.fillRect(c-h-o,c-h-o,th+2*o,th+2*o)}k.fillStyle=S.ccol;k.fillRect(c-h,c-h,th,th)}
+  const e=$('xh');if(e.$s!==show){e.$s=show;e.style.display=show?'':'none'}if(!show)return;e.style.transform=`translate(${Math.round(x*dpr)/dpr-150}px,${Math.round(y*dpr)/dpr-150}px)`;
+  const gun=G&&!G.fresh&&wp(G.mode)&&state=='play',m=gun?Math.min(1.6,Math.hypot(vX,vZ)/5.4+(jY>0?1:0)):0;xf+=((gun?Math.min(1,G.rec/8):0)-xf)*.5;const X1=X(),u=xu(),dyn=X1.i.m||X1.i.f||X1.o.m||X1.o.f,er={m:Math.round(m*20)/20,f:Math.round(xf*20)/20};
+  const key=[S.xi,xv,u,dpr,dyn?er.m+'/'+er.f:0].join();if(key==xk)return;xk=key;const n=Math.round(300*dpr);if(e.width!=n||e.height!=n)e.width=e.height=n;const k=e.getContext('2d');k.clearRect(0,0,n,n);drawX(k,Math.round(150*dpr),Math.round(150*dpr),u,X1,er);
 }
 function size(){dpr=devicePixelRatio||1;W=innerWidth;HT=innerHeight;f0=f=Math.max(W,HT*16/9)/2/Math.tan(51.5*D);center();quality()}
 function center(){cx=W/2;cy=HT/2;if(state=='menu'){if(W>760)cx=430+(W-430)/2;else cy=HT*.19}}
@@ -4947,20 +4963,51 @@ const radios=(id,name,list)=>{$(id).innerHTML=list.map(([v,h])=>`<label class="p
 radios('modes','mode',Object.entries(MODES).map(([k,v])=>[k,`<b>${v[0]}</b>${v[1]}`]));
 radios('guns','gun',Object.entries(GUNS).map(([k,v])=>[k,v[0]]));
 radios('diffs','diff',Object.entries(DIFF).map(([k,v])=>[k,v[0]]));radios('times','time',[30,60,120].map(n=>[n,n+'초']));
-$('ccol').innerHTML=COL.map((c,i)=>`<option value="${c}">${CN[i]}</option>`).join('');
-const NUM=['res','bri','lw','vol','size','sens','dpi','corr','clen','cgap','cth'],SEL=['skin','shd','aa','fxq','gunv','fpsv','fs','adst','q','cap','ccol','cdot','cout','tcol','snd'];
+const NUM=['res','bri','lw','vol','size','sens','dpi','corr'],SEL=['skin','shd','aa','fxq','gunv','fpsv','fs','adst','q','cap','xbg','tcol','snd'];
 for(const i of NUM)$(i).oninput=()=>{const e=$(i),v=parseFloat(e.value);if(v>=+e.min&&v<=+e.max){S[i]=v;save();i=='size'?sync():info();if(i=='res'||i=='bri'||i=='lw')quality();if(i=='vol'&&bus){bus.gain.value=S.vol/80;SFX.body()}}};
-for(const i of SEL)$(i).onchange=()=>{S[i]=$(i).value;if(/^\d+$/.test(S[i]))S[i]=+S[i];if(i=='q'){Object.assign(S,{low:{res:70,shd:0,fxq:1},auto:{res:100,shd:1,fxq:2},high:{res:100,shd:2,fxq:2}}[S.q]);sync()}if(['q','cap','shd','fpsv'].includes(i))quality();if(i=='skin')buildGuns();if(i=='fs'){if(window.aimShell)window.aimShell.setFull(!!S.fs);sync()}if(i=='tcol'){for(const m of['line','ball'])MAT[m].color.set(S.tcol);MAT.ball.emissive.set(S.tcol)}save()};
-$('code').oninput=()=>{
-  const a=$('code').value.trim().split(';'),i=a.indexOf('P');if(!$('code').value.trim())return;
-  if(a[0]!='0'||i<0){$('codemsg').textContent='코드 형식을 알아볼 수 없습니다. 전체를 복사했는지 확인해 주세요.';return}
-  const o={};for(let j=i+1;j<a.length-1&&!/^[AS]$/.test(a[j]);j+=2)o[a[j]]=a[j+1];
-  const n=(k,d,lo=0,hi=20)=>{const v=parseFloat(o[k]);return isFinite(v)?Math.max(lo,Math.min(hi,v)):d};
-  const c=n('c',0,0,8);S.ccol=c==8&&/^[0-9a-f]{6}/i.test(o.u||'')?'#'+o.u.slice(0,6).toLowerCase():COL[c]||COL[0];
-  const inn=o['0b']!='0';S.clen=inn?n('0l',6):0;S.cgap=n('0o',3);S.cth=n('0t',2,1,10);S.cdot=o.d=='1'?1:0;S.cout=o.h=='0'?0:1;
-  S.outer=o['1b']=='0'?null:{l:n('1l',2),o:n('1o',10,0,40),t:n('1t',2,0,10),a:n('1a',.35,0,1)};
-  $('codemsg').textContent='적용했습니다.';save();sync();
-};
+for(const i of SEL)$(i).onchange=()=>{S[i]=$(i).value;if(/^\d+$/.test(S[i]))S[i]=+S[i];if(i=='q'){Object.assign(S,{low:{res:70,shd:0,fxq:1},auto:{res:100,shd:1,fxq:2},high:{res:100,shd:2,fxq:2}}[S.q]);sync()}if(['q','cap','shd','fpsv'].includes(i))quality();if(i=='xbg')xprev();if(i=='skin')buildGuns();if(i=='fs'){if(window.aimShell)window.aimShell.setFull(!!S.fs);sync()}if(i=='tcol'){for(const m of['line','ball'])MAT[m].color.set(S.tcol);MAT.ball.emissive.set(S.tcol)}save()};
+/* ---------- crosshair editor ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),num=v=>+(+v).toFixed(3);
+function readCode(txt){
+  const a=txt.trim().split(';'),i=a.indexOf('P');if(a[0]!='0'||i<0)return null;const o={};for(let j=i+1;j<a.length-1&&!/^[AS]$/.test(a[j]);j+=2)o[a[j]]=a[j+1];
+  const n=(k,d,lo,hi)=>{const v=parseFloat(o[k]);return isFinite(v)?clamp(v,lo,hi):d},L=(p,t,l,of,al,m)=>({b:n(p+'b',1,0,1),t:n(p+'t',t,0,10),l:n(p+'l',l,0,20),v:n(p+'v',n(p+'l',l,0,20),0,20),g:n(p+'g',0,0,1),o:n(p+'o',of,0,40),a:n(p+'a',al,0,1),m:n(p+'m',m,0,1),s:n(p+'s',1,0,3),f:n(p+'f',1,0,1),e:n(p+'e',1,0,3)}),c=n('c',0,0,8);
+  return{c:c==8&&/^[0-9a-f]{6}/i.test(o.u||'')?'#'+o.u.slice(0,6).toLowerCase():COL[c]||COL[0],h:n('h',1,0,1),ht:n('t',1,1,6),ho:n('o',.5,0,1),d:n('d',0,0,1),dz:n('z',2,1,6),da:n('a',1,0,1),fd:n('f',1,0,1),i:L('0',2,6,3,.8,0),o:L('1',2,2,10,.35,1)};
+}
+function writeCode(x){
+  const o=['0','P'],p=(k,v,d)=>{if(num(v)!==d)o.push(k,num(v))},c=COL.indexOf(x.c);if(c>0)o.push('c',c);if(c<0)o.push('c',8,'u',x.c.slice(1).toUpperCase()+'FF');
+  p('h',x.h,1);p('t',x.ht,1);p('o',x.ho,.5);p('d',x.d,0);p('z',x.dz,2);p('a',x.da,1);p('f',x.fd,1);if(c<0)o.push('b',1);
+  for(const[k,L,t,l,of,al,m]of[['0',x.i,2,6,3,.8,0],['1',x.o,2,2,10,.35,1]]){p(k+'b',L.b,1);p(k+'t',L.t,t);p(k+'l',L.l,l);if(L.g){p(k+'v',L.v,l);o.push(k+'g',1)}p(k+'o',L.o,of);p(k+'a',L.a,al);p(k+'m',L.m,m);p(k+'f',L.f,1);p(k+'s',L.s,1);p(k+'e',L.e,1)}
+  return o.join(';');
+}
+const mkX=(c,o={},i={},q)=>({...XDEF(),c,...o,i:{...XL(1,2,4,2,1),...i},o:q?{...XL(1,2,2,10,.35),...q}:XL(0,2,2,10,.35)});
+const XPRE=[['작은 십자',mkX('#00ffff',{h:0},{t:2,l:3,o:1})],['점',mkX('#ffffff',{d:1,dz:3},{b:0})],['긴 십자',mkX('#00ff00',{ho:1},{t:2,l:7,o:3})],['얇은 십자',mkX('#ffff00',{h:0},{t:1,l:5,o:2})],['십자와 점',mkX('#ff00ff',{d:1,dz:2},{t:2,l:4,o:4})],['두 겹',mkX('#ffffff',{},{t:2,l:4,o:2},{t:2,l:3,o:9,a:.6})],['굵은 십자',mkX('#ff0000',{ho:1},{t:4,l:3,o:1})],['움직이는 십자',mkX('#00ff00',{},{t:2,l:5,o:3,m:1,f:1,a:.9})]];
+$('xpre').innerHTML=XPRE.map((p,i)=>`<button data-i="${i}" title="${p[0]}" aria-label="${p[0]}"><canvas width="96" height="96"></canvas></button>`).join('');[...$('xpre').children].forEach((b,i)=>drawX(b.firstChild.getContext('2d'),48,48,2.4,XPRE[i][1]));
+const XG=[['외곽선',[['h','외곽선 표시'],['ho','투명도',0,1,.05],['ht','두께',1,6,1]]],['중앙 점',[['d','중앙 점 표시'],['da','투명도',0,1,.05],['dz','두께',1,6,1]]],
+  ...[['i','안쪽 선',20],['o','바깥쪽 선',10]].map(([k,n,mx])=>[n,[[k+'.b',n+' 표시'],[k+'.g','가로세로 길이 따로'],[k+'.a','투명도',0,1,.05],[k+'.l','길이',0,mx,1],[k+'.t','두께',0,10,1],[k+'.v','세로 길이',0,mx,1],[k+'.o','중앙과의 거리',0,k=='i'?20:40,1],[k+'.m','이동 오차'],[k+'.s','이동 오차 배율',0,3,.1],[k+'.f','사격 오차'],[k+'.e','사격 오차 배율',0,3,.1]]]),['기타',[['fd','연사할 때 선 흐리게']]]];
+const xget=p=>p.split('.').reduce((a,b)=>a[b],X()),xset=(p,v)=>{const a=p.split('.'),l=a.pop();a.reduce((q,b)=>q[b],X())[l]=v},xid=p=>'x_'+p.replace('.','_');
+$('xform').innerHTML='<fieldset><legend>색</legend><div id="sw">'+COL.map((c,i)=>`<button data-c="${c}" style="background:${c}" aria-label="${CN[i]}"></button>`).join('')+'<input type="color" id="xcol" aria-label="직접 고른 색"></div></fieldset>'+XG.map(([n,f])=>`<fieldset><legend>${n}</legend>${f.map(([p,t,a,b,st])=>a==null?`<label class="ck" for="${xid(p)}">${t}<input type="checkbox" id="${xid(p)}" data-p="${p}"></label>`:`<label for="${xid(p)}">${t}<input type="range" id="${xid(p)}" data-p="${p}" min="${a}" max="${b}" step="${st}"><output></output></label>`).join('')}</fieldset>`).join('');
+let xer={m:0,f:0};
+function xprev(){
+  const e=$('xcv'),q=devicePixelRatio||1,w=e.clientWidth,h=e.clientHeight;if(!w)return;e.width=w*q;e.height=h*q;const k=e.getContext('2d'),B=[['#dcc9a4','#516f7a'],['#8fc4dc','#eaf3f4'],['#1a242b','#0c1216']][+S.xbg],W2=e.width,H2=e.height;
+  k.fillStyle=B[0];k.fillRect(0,0,W2,H2);k.fillStyle=B[1];k.fillRect(0,H2*.55,W2,H2);k.fillStyle='#0b131a';k.fillRect(W2/2-1,0,2,H2);const u=xu()*(q/dpr);drawX(k,Math.round(W2/4),Math.round(H2/2),u,X(),xer);k.save();k.beginPath();k.rect(W2/2+1,0,W2/2,H2);k.clip();drawX(k,Math.round(W2*.75),Math.round(H2/2),u*4,X(),xer);k.restore();
+}
+function xform(){
+  $('xsel').innerHTML='';S.xp.forEach((p,i)=>$('xsel').add(new Option(p.n,i)));$('xsel').value=S.xi;if(document.activeElement!=$('xname'))$('xname').value=S.xp[S.xi].n;$('xdel').disabled=S.xp.length<2;
+  for(const e of $('xform').querySelectorAll('[data-p]')){const v=xget(e.dataset.p);if(e.type=='checkbox')e.checked=!!v;else{e.value=v;e.nextElementSibling.textContent=num(v)}}
+  for(const k of['i','o']){const L=X()[k];$('x_'+k+'_v').disabled=!L.g;$('x_'+k+'_s').disabled=!L.m;$('x_'+k+'_e').disabled=!L.f}
+  $('xcol').value=X().c;for(const b of $('sw').querySelectorAll('button'))b.classList.toggle('on',b.dataset.c==X().c);if(document.activeElement!=$('code'))$('code').value=writeCode(X());xprev();
+}
+const xchg=()=>{xv++;save();xform()};
+$('xform').addEventListener('input',e=>{const p=e.target.dataset.p;if(e.target.id=='xcol')X().c=e.target.value;else if(p)xset(p,e.target.type=='checkbox'?+e.target.checked:+e.target.value);if(/\.l$/.test(p||'')){const k=p[0];if(!X()[k].g)X()[k].v=X()[k].l}xchg()});
+$('sw').onclick=e=>{if(e.target.dataset.c){X().c=e.target.dataset.c;xchg()}};
+$('xpre').onclick=e=>{const b=e.target.closest('button');if(b){S.xp[S.xi].x=structuredClone(XPRE[b.dataset.i][1]);xchg()}};
+$('xsel').onchange=()=>{S.xi=+$('xsel').value;xchg()};$('xname').oninput=()=>{S.xp[S.xi].n=$('xname').value||'이름 없음';save();$('xsel').options[S.xi].text=S.xp[S.xi].n};
+$('xadd').onclick=()=>{if(S.xp.length>=15){$('codemsg').textContent='프로필은 15개까지 만들 수 있습니다.';return}S.xp.push({n:'조준선 '+(S.xp.length+1),x:structuredClone(X())});S.xi=S.xp.length-1;xchg()};
+$('xdel').onclick=()=>{if(S.xp.length<2)return;S.xp.splice(S.xi,1);S.xi=Math.max(0,S.xi-1);xchg()};$('xzero').onclick=()=>{S.xp[S.xi].x=XDEF();xchg()};
+$('xin').onclick=()=>{const x=readCode($('code').value);if(!x){$('codemsg').textContent='코드 형식을 알아볼 수 없습니다. 전체를 복사했는지 확인해 주세요.';return}S.xp[S.xi].x=x;$('code').blur();xchg();$('codemsg').textContent='"'+S.xp[S.xi].n+'" 프로필에 적용했습니다.'};
+$('code').onkeydown=e=>{if(e.key=='Enter')$('xin').click()};
+$('xout').onclick=async()=>{const c=$('code');c.value=writeCode(X());c.focus();c.select();let ok=false;try{ok=document.execCommand('copy')}catch{}if(!ok)try{await navigator.clipboard.writeText(c.value);ok=true}catch{}$('codemsg').textContent=ok?'코드를 복사했습니다.':'자동 복사가 막혀 있습니다. 선택된 코드를 Ctrl+C로 복사하세요.'};
+{const go=v=>{xer=v?{m:1,f:.55}:{m:0,f:0};xprev()};$('xtest').onpointerdown=()=>go(1);for(const n of['pointerup','pointerleave'])$('xtest').addEventListener(n,()=>go(0))}
 $('skin').innerHTML=Object.entries(SKINS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')+'<option value="own">직접 고르기</option>';
 for(const i of['c1','c2','c3'])$(i).oninput=()=>{S[i]=$(i).value;S.skin='own';save();buildGuns();sync()};
 const BN2={fwd:'앞으로',back:'뒤로',left:'왼쪽',right:'오른쪽',jump:'점프',crouch:'앉기',walk:'걷기',reload:'재장전, 다시 시작',fire:'사격',ads:'정조준'};
@@ -4972,13 +5019,13 @@ $('binds').addEventListener('click',e=>{const k=e.target.dataset?.k;if(k&&!wait)
 addEventListener('keydown',e=>{if(!wait)return;e.preventDefault();e.stopImmediatePropagation();setKey(e.code)},true);
 addEventListener('mousedown',e=>{if(!wait)return;e.preventDefault();e.stopImmediatePropagation();setKey('Mouse'+e.button)},true);addEventListener('wheel',e=>{if(wait)setKey(e.deltaY>0?'WheelDown':'WheelUp')},true);$('setd').addEventListener('contextmenu',e=>e.preventDefault());
 $('keyreset').onclick=()=>{S.keys={...KDEF};save();binds()};
-const tab=t=>{for(const b of $('tabs').children){const on=b.dataset.t==t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);$('t-'+b.dataset.t).hidden=!on}};$('tabs').onclick=e=>e.target.dataset.t&&tab(e.target.dataset.t);
-const openSet=()=>{binds();sync();$('setd').hidden=false},closeSet=()=>{wait=null;$('setd').hidden=true;sync()};tab('keys');$('openset').onclick=$('pset').onclick=openSet;$('setx').onclick=closeSet;
+const tab=t=>{for(const b of $('tabs').children){const on=b.dataset.t==t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);$('t-'+b.dataset.t).hidden=!on}if(t=='xh2')xform()};$('tabs').onclick=e=>e.target.dataset.t&&tab(e.target.dataset.t);
+const openSet=()=>{binds();sync();$('setd').hidden=false},closeSet=()=>{wait=null;$('setd').hidden=true;sync()};tab('keys');$('openx').onclick=()=>{openSet();tab('xh2')};$('openset').onclick=$('pset').onclick=openSet;$('setx').onclick=closeSet;
 const calB=$('cal').onclick;$('cal').onclick=()=>{closeSet();calB()};
 function info(){const e=S.sens*S.dpi;$('edpi').textContent=`eDPI ${+e.toFixed(1)}, 360도 회전 거리 ${(360/(.07*e)*2.54).toFixed(1)}cm`}
 function sync(){
   fsLabel();for(const i of['c1','c2','c3'])$(i).value=S[i];$('skc').style.display=S.skin=='own'?'':'none';$('gunf').hidden=!wp(S.mode);for(const n of['mode','gun','diff','time']){const e=$(n+'-'+S[n]);if(e)e.checked=true}
-  if(!COL.includes(S.ccol)&&![...$('ccol').options].some(o=>o.value==S.ccol))$('ccol').add(new Option('내 색',S.ccol));
+  if(!$('setd').hidden)xform();
   for(const i of[...NUM,...SEL])if(document.activeElement!=$(i))$(i).value=S[i];
   const b=H[key()+'!'];$('best').textContent=b?`이 설정 최고 기록: ${b}${S.mode=='react'?'ms':'점'}`:'이 설정으로는 아직 기록이 없습니다.';info();
 }
