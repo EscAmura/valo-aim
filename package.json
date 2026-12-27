@@ -1,6 +1,6 @@
 {
  "name": "valo-aim",
- "version": "1.1.0",
+ "version": "1.3.0",
  "description": "발로 에임 연습장",
  "main": "main.js",
  "scripts": {
@@ -23,7 +23,8 @@
   "productName": "ValoAim",
   "files": [
    "main.js",
-   "src/**",
+   "preload.js",
+   "src/index.html",
    "fonts/**",
    "build/icon.png"
   ],

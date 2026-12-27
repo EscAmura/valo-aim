@@ -1,5 +1,5 @@
 // 발로 에임 연습장: 창, 오프라인 글꼴, 자동 업데이트
-const {app,BrowserWindow,protocol,session,Menu,net,shell}=require('electron');
+const {app,BrowserWindow,protocol,session,Menu,net,ipcMain}=require('electron');
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const SOURCE='https://raw.githubusercontent.com/EscAmura/valo-aim/main/update.json';
 const BUNDLED=app.getVersion(),MAX=5e6,test=process.env.AIM_TEST;
@@ -28,6 +28,10 @@ async function fromWeb(){
   if(!url.startsWith('https://'))return false;
   try{const r=await net.fetch(url,{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)return false;const t=await r.text();return t.length<MAX*1.5&&take(JSON.parse(t))}catch{return false}
 }
+const winf=()=>path.join(app.getPath('userData'),'window.json');
+ipcMain.on('full?',e=>{e.returnValue=!!win?.isFullScreen()||((read(winf())||{full:true}).full&&!win?.isVisible())});
+const setFull=b=>{win.setFullScreen(b);win.webContents.send('full',b);try{fs.writeFileSync(winf(),JSON.stringify({full:b}))}catch{}};
+ipcMain.on('full',(e,b)=>setFull(!!b));
 const js=c=>win.webContents.executeJavaScript(c);
 async function show(){ // load, check that the page really started, otherwise roll back
   busy=true;
@@ -54,12 +58,13 @@ app.whenReady().then(async()=>{
     const m=/^\/fonts\/([\w.-]+)$/.exec(p),f=m&&path.join(__dirname,'fonts',m[1]);
     return f&&fs.existsSync(f)?new Response(fs.readFileSync(f),{headers:{'content-type':type[path.extname(f)]||'application/octet-stream'}}):new Response('',{status:404});
   });
-  const okp=new Set(['pointerLock','fullscreen']);session.defaultSession.setPermissionRequestHandler((w,p,cb)=>cb(okp.has(p)));session.defaultSession.setPermissionCheckHandler((w,p)=>okp.has(p));
-  win=new BrowserWindow({width:1280,height:800,minWidth:800,minHeight:600,show:false,backgroundColor:'#131e27',icon:path.join(__dirname,'build/icon.png'),webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}});
+  const okp=new Set(['pointerLock','fullscreen','keyboardLock']);session.defaultSession.setPermissionRequestHandler((w,p,cb)=>cb(okp.has(p)));session.defaultSession.setPermissionCheckHandler((w,p)=>okp.has(p));
+  win=new BrowserWindow({width:1280,height:800,minWidth:800,minHeight:600,show:false,backgroundColor:'#131e27',icon:path.join(__dirname,'build/icon.png'),webPreferences:{preload:path.join(__dirname,'preload.js'),sandbox:true,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}});
   win.on('page-title-updated',e=>e.preventDefault());
   win.webContents.on('will-navigate',e=>e.preventDefault());win.webContents.setWindowOpenHandler(()=>({action:'deny'}));
-  win.webContents.on('before-input-event',(e,i)=>{if(i.type==='keyDown'&&i.key==='F11'){win.setFullScreen(!win.isFullScreen());e.preventDefault()}});
-  win.once('ready-to-show',()=>{win.maximize();win.show()});
+  win.webContents.on('before-input-event',(e,i)=>{if(i.type==='keyDown'&&i.key==='F11'){setFull(!win.isFullScreen());e.preventDefault()}});
+  win.once('ready-to-show',()=>{win.maximize();win.show();if((read(winf())||{full:true}).full)win.setFullScreen(true)});
+  for(const n of['enter-full-screen','leave-full-screen'])win.on(n,()=>win.webContents.send('full',n[0]=='e'));
   await show();
   if(test)console.log('READY',cur.version);
   fromWeb().then(apply);
