@@ -3,6 +3,8 @@ const {app,BrowserWindow,protocol,session,Menu,net,shell}=require('electron');
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const SOURCE='https://raw.githubusercontent.com/EscAmura/valo-aim/main/update.json';
 const BUNDLED=app.getVersion(),MAX=5e6,test=process.env.AIM_TEST;
+// uncapped frames and lower input delay; the page limits itself to the chosen frame rate
+for(const s of['disable-frame-rate-limit','disable-gpu-vsync','force_high_performance_gpu','ignore-gpu-blocklist'])app.commandLine.appendSwitch(s);
 protocol.registerSchemesAsPrivileged([{scheme:'aim',privileges:{standard:true,secure:true}}]);
 if(!app.requestSingleInstanceLock())app.quit();
 let win,cur,fresh=null,busy=false;
