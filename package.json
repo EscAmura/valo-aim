@@ -1,0 +1,46 @@
+{
+ "name": "valo-aim",
+ "version": "1.0.2",
+ "description": "발로 에임 연습장",
+ "main": "main.js",
+ "scripts": {
+  "test": "echo \"Error: no test specified\" && exit 1"
+ },
+ "keywords": [],
+ "author": "Valo Aim",
+ "license": "ISC",
+ "devDependencies": {
+  "@fontsource/black-han-sans": "^6.0.0",
+  "@fontsource/ibm-plex-sans-kr": "^6.0.0",
+  "electron": "^45.8.2",
+  "electron-builder": "^26.18.0"
+ },
+ "private": true,
+ "build": {
+  "appId": "local.valoaim.trainer",
+  "productName": "ValoAim",
+  "files": [
+   "main.js",
+   "src/**",
+   "fonts/**",
+   "build/icon.png"
+  ],
+  "electronLanguages": [
+   "ko",
+   "en-US"
+  ],
+  "win": {
+   "target": "nsis",
+   "icon": "build/icon.ico"
+  },
+  "nsis": {
+   "oneClick": true,
+   "perMachine": false,
+   "shortcutName": "발로 에임 연습장",
+   "createDesktopShortcut": "always",
+   "artifactName": "ValoAim-Setup.exe",
+   "differentialPackage": false
+  },
+  "publish": null
+ }
+}
